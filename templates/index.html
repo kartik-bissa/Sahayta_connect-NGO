@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayata Connect - Building a Brighter Tomorrow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Using a professional icon for the button -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <h1>Sahayata Connect</h1>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <!-- NEW LINK TO DONOR PAGE -->
+                <li><a href="{{ url_for('donors_list') }}"><i class="fas fa-list-alt"></i> Donors</a></li>
+                <li class="donate-btn"><a href="#donation-form"><i class="fas fa-hand-holding-heart"></i> Donate Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>Connecting Compassion to **Tangible Change**.</h2>
+                <p>We empower communities through education, healthcare, and sustainable development. Join us in making a difference that lasts.</p>
+                <a href="#donation-form" class="cta-button">Make a Difference Today</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x400/0077c2/ffffff?text=Empowering+Communities" alt="Community members smiling while receiving aid."> 
+            </div>
+        </section>
+
+        <!-- Flash messages for Flask errors -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <section id="impact" class="impact-section container">
+            <h3>Our Real-Time Impact</h3>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <!-- CHANGED CURRENCY SYMBOL FROM $ TO ₹ -->
+                    <span class="stat-value">₹{{ stats['TotalRaised'] }}</span>
+                    <p>Total Funds Raised</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-handshake"></i>
+                    <span class="stat-value">{{ stats['ProjectsCompleted'] }}</span>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <span class="stat-value">{{ stats['PeopleHelped'] }}</span>
+                    <p>Lives Touched</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="donation-form" class="donation-form-section container">
+            <h3>Secure Donation Form</h3>
+            <p class="subtitle">Every contribution directly funds our educational and health programs.</p>
+            <form action="{{ url_for('donate') }}" method="post" id="donationForm">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹):</label>
+                    <input type="number" id="amount" name="amount" min="5" step="0.01" value="25.00" required>
+                    <small>Minimum donation is ₹5.00</small>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-lock"></i> Donate Securely</button>
+            </form>
+            <p id="formMessage" class="error-message"></p>
+        </section>
+        
+        <section id="about" class="mission-section container">
+            <h3>Our Mission</h3>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h4>Vision</h4>
+                    <p>A world where every individual has access to fundamental rights and opportunities to thrive, fostering self-reliance.</p>
+                </div>
+                <div class="mission-card">
+                    <h4>Values</h4>
+                    <p>Transparency, Accountability, Compassion, and Sustainability guide every action we take to ensure lasting change.</p>
+                </div>
+                <div class="mission-card">
+                    <h4>Programs</h4>
+                    <p>We focus on clean water initiatives, vocational training, and mobile health clinics in underserved regions.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sahayata Connect NGO. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

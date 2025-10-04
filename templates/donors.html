@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Donors - Sahayata Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Specific styles for the Donors page table and container */
+        .donor-list-container {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .donor-list-container h2 {
+            text-align: center;
+            color: #0077c2;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .donor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .donor-table th, .donor-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .donor-table th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        .donor-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        /* Responsive Table Scroll */
+        @media screen and (max-width: 768px) {
+            .donor-list-container {
+                padding: 10px;
+                margin: 10px auto;
+            }
+            .table-responsive {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <h1>Sahayata Connect</h1>
+            <ul>
+                <li><a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{{ url_for('donors_list') }}"><i class="fas fa-list-alt"></i> Donors</a></li>
+                <li class="donate-btn"><a href="{{ url_for('home') }}#donation-form"><i class="fas fa-hand-holding-heart"></i> Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="donor-list-container">
+            <h2><i class="fas fa-users"></i> Our Generous Donors</h2>
+            
+            <div class="table-responsive">
+                <table class="donor-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Donor Name</th>
+                            <th>Date</th>
+                            <!-- Updated column header for Rupee symbol consistency -->
+                            <th>Amount (₹)</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Flask loop to display all donor records -->
+                        {% for donation in donations %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ donation.donor_name }}</td>
+                            <td>{{ donation.donation_date }}</td>
+                            <!-- Displaying Rupee symbol -->
+                            <td>₹{{ donation.amount }}</td> 
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if not donations %}
+                <p style="text-align: center; margin-top: 40px; color: #6c757d;">No donations recorded yet. Be the first to make an impact!</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sahayata Connect NGO. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Success - Sahayata Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Specific styling for the success message container */
+        .success-container {
+            max-width: 600px;
+            margin: 80px auto;
+            text-align: center;
+            padding: 50px 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid #20c997; /* Teal accent line */
+        }
+        .success-container h2 {
+            font-size: 2.2em;
+            color: #20c997; /* Teal for success */
+            margin-bottom: 15px;
+        }
+        .success-container p {
+            font-size: 1.1em;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+        .success-icon {
+            font-size: 4em;
+            color: #20c997;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        /* Style to make the return button match the CTA button style */
+        .return-btn {
+            display: inline-block;
+            background-color: #0077c2;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: background-color 0.3s;
+        }
+        .return-btn:hover {
+            background-color: #005a9c;
+        }
+        /* New style for the embedded image */
+        .success-image {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <h1>Sahayata Connect</h1>
+            <ul>
+                <li><a href="{{ url_for('home') }}"><i class="fas fa-home"></i> Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="success-container">
+            <i class="fas fa-check-circle success-icon"></i>
+            <!-- Placeholder image for visual appeal -->
+            <img src="https://placehold.co/400x200/20c997/ffffff?text=THANK+YOU+FOR+YOUR+AID" alt="Thank you message banner" class="success-image" onerror="this.onerror=null;this.src='https://placehold.co/400x200/20c997/ffffff?text=THANK+YOU';">
+            
+            <h2>Thank You, {{ donor_name }}!</h2>
+            <!-- Displays Rupee symbol, consistent with index.html -->
+            <p>Your generous donation of **₹{{ donation_amount }}** has been successfully processed.</p>
+            <p>Your support is vital and will immediately begin working to connect compassion with tangible change.</p>
+            <a href="{{ url_for('home') }}" class="return-btn"><i class="fas fa-arrow-left"></i> Return to Homepage</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sahayata Connect NGO. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
